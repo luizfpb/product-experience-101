@@ -1,0 +1,14 @@
+:root { --marca:#6d28d9 }
+body { margin:0; font-family:"Fonte Inexistente PE", Georgia, serif }
+header { position:sticky; top:0; z-index:2; height:120px; background:#fff; border-bottom:1px solid #ccc }
+main { padding:16px; height:1600px }
+nav a, h2, .valor, .meta { color:var(--marca) }
+.painel { border-inline-start:4px solid var(--marca); padding:8px; margin-block:8px }
+.bloco { position:relative; padding:8px; margin-block:8px }
+.bloco::before { content:""; position:absolute; inset-block:0; inset-inline-start:0; width:4px; background:var(--marca) }
+.caixa { box-shadow:inset 4px 0 0 var(--marca); padding:8px; margin-block:8px }
+blockquote { border-inline-start:3px solid #999; margin:8px 0; padding-inline-start:8px }
+.mini { display:inline-block; width:12px; height:12px; padding:0; border:0 }
+.semfoco:focus { outline:none }
+.fundo { position:absolute; top:40px; left:300px }
+footer { position:fixed; bottom:0; left:0; right:0; height:90px; background:#fff; border-top:1px solid #ccc }

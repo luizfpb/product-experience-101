@@ -1,0 +1,12 @@
+:root { --marca:#6d28d9; --linha:#d4d4d8; --texto:#18181b }
+.logo { fill:var(--marca) }
+button.primary { background:var(--marca); color:#fff }
+a { color:var(--marca) }
+:focus-visible { outline:2px solid var(--marca); outline-offset:2px }
+.timeline-step { border-inline-start:2px solid var(--linha) }
+.chart .axis-y { border-inline-start:2px solid var(--texto) }
+.editor-canvas { background-image:linear-gradient(var(--linha) 1px, transparent 1px), linear-gradient(90deg, var(--linha) 1px, transparent 1px); background-size:8px 8px }
+.tab[aria-selected="true"] { border-block-end:2px solid var(--marca) }
+blockquote { border-inline-start:3px solid var(--linha) }
+.sidebar { border-inline-end:1px solid var(--linha) }
+body { font-family:"Source Sans 3", system-ui, sans-serif }

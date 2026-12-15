@@ -1,31 +1,86 @@
-# Verificar o trabalho de ponta a ponta
+# Verificar o trabalho
 
-## Inventário reprodutível
+Separar três coisas: o que foi lido no código, o que foi visto renderizado e o que é julgamento. Um relato só afirma o que uma delas sustenta. As ferramentas imprimem pouco por padrão e gravam o detalhe em arquivo: ler o resumo e abrir o detalhe só do que for investigar.
 
-1. Comparar o registro de rotas com menus, links diretos, atalhos, componentes condicionais, papéis, planos e fluxos observados em uma sessão de teste. Verificar abas, modais, gavetas, assistentes, impressão e saídas de erro. Incluir estados que mudam o que alguém pode fazer ou entender. Agrupar repetições idênticas e listar onde aparecem. Não contar cada identificador dinâmico como tela nova.
-2. Copiar o formato de assets/inventario.json para a pasta local de trabalho do projeto. Substituir o exemplo pelas superfícies descobertas. Registrar como ponto de partida cada combinação significativa de entrada, tarefa, perfil e estado. Usar identificadores estáveis e atribuir os dispositivos aplicáveis. Justificar exceções de dispositivo. Usar `celular`, `tablet`, `desktop` e `impressao` quando aplicáveis. Para outros formatos, usar um identificador descritivo estável como tv ou relogio.
-3. Preservar a primeira versão e registrar inclusões, fusões e transferências de função. Reconciliar os totais com a navegação real ao fim de cada etapa. Não excluir uma linha porque foi incorporada a outra tela ou porque falta acesso. Adicionar superfícies inéditas com nova igual a true. Se o escopo for parcial, calcular a fração do recorte e nomeá-lo.
-4. Manter evidências locais sintéticas por ID e dispositivo, seguindo assets/evidencias.json. Não incluir nomes reais, URLs com tokens, credenciais, contatos ou dados pessoais nos registros. Guardar capturas PNG sob a pasta das evidências com caminhos relativos, sem subir arquivos sensíveis ao controle de versão. Para impressão, incluir captura da página renderizada e conferir também o PDF.
-5. Nas alternativas, separar evidências de cada direção. Nunca usar uma captura de proposta como resultado implementado. Manter os mesmos dados, contexto, tamanho de viewport e posição de rolagem nas imagens antes/depois, com justificativa para mudanças de percurso. Para fluxo novo, registrar a origem da necessidade.
+## Página renderizada
 
-## Formato de evidências
-
-- Usar status pendente ou bloqueada com motivo concreto. Em previa registrar a demonstração. Em verificada registrar a experiência integrada e testada. Usar apenas um registro vigente por par em cada conjunto.
-- Em previa e verificada indicar decisao, destino, antes, depois, mudanca, teste e revisao. Explicar na mudança o que ficou diferente para quem usa. Anotar o cenário, a ação, o resultado observado e quais controles de acessibilidade foram testados. Documentar a crítica visual, os ajustes e riscos restantes. Não marcar como verificada se ainda houver um defeito impeditivo.
-- Decisões válidas são redesenhada, integrada, mantida e nova. Em integrada, registrar a nova localização. Em mantida, informar justificativa específica e evidências, sem contar como tela redesenhada. Apenas nova dispensa captura anterior. Se a mesma captura final ilustrar duas funções legítimas, registrar reuso na ocorrência seguinte e verificar manualmente ambas. Nunca copiar evidência de um dispositivo para outro.
-- Executar com Python 3.10 ou superior a partir da pasta da skill, ajustando caminhos. No Windows usar py -3 se for o comando disponível. Os utilitários são opcionais se o ambiente não suportar Python. Reproduzir a verificação manualmente nesse caso, registrando as limitações.
+Com um navegador Chromium já instalado, para páginas locais com dados fictícios:
 
 ~~~text
-python scripts/sinais.py CAMINHO_DAS_FONTES_DE_INTERFACE
-python scripts/cobertura.py CAMINHO_DO_INVENTARIO_JSON CAMINHO_DAS_EVIDENCIAS_JSON
+python scripts/navegador.py PAGINA [...] --saida PASTA [--tamanhos essencial] [--varrer]
+    [--roteiro PASSOS.json] [--seguir N] [--capturas auto|todas|nenhuma] [--tema escuro] [--json]
 ~~~
 
-O primeiro script lê fontes locais selecionadas de até 2 MiB. Examinar as linhas retornadas no contexto do componente e os estilos efetivos no ambiente renderizado. Ele não analisa imagens nem toda combinação de estilos. Pode encontrar uma grade útil ou uma fonte justificada. O segundo cruza pares e verifica arquivos PNG, campos, duplicatas e evidências ausentes. Retorna 0 para registros estruturalmente completos, 1 para trabalho parcial e 2 para erro. Uma prévia parcial é esperada na etapa de propostas. O código 0 não certifica inventário exaustivo, funcionamento nem qualidade.
+- **Tamanhos e geometria.** Mede cada tamanho e agrupa os achados por causa, defeitos funcionais primeiro. Critérios e seleção de tamanhos em [adaptação](adaptacao.md).
+- **Estilo computado.** Faixas em bordas e pseudo-elementos, famílias de cor por papel, fonte efetivamente usada, percurso de foco por teclado, alvos pequenos e ações só por mouse.
+- **Capturas.** `auto` grava a página base e os tamanhos com achado. Usar `nenhuma` em medições repetidas e `todas` só quando for comparar o conjunto.
+- **Navegação.** `--seguir N` percorre links internos e grava a navegação alcançada como fonte de descoberta.
+- **Estados em uso.** `--roteiro` executa um percurso e mede a tela a cada observação:
 
-## Testes para a experiência
+~~~json
+[{"observar": "inicial"},
+ {"clicar": "#enviar"},
+ {"observar": "com erro", "capturar": "form"},
+ {"preencher": "#email", "texto": "ana@exemplo.test"},
+ {"tecla": "Enter"},
+ {"esperar": ".confirmacao"},
+ {"observar": "enviado"}]
+~~~
 
-- Selecionar larguras reais do produto. Para interfaces web, um ponto de partida em CSS px — 360, 390, 768, 1024, 1366 e 1920. Conferir também entre breakpoints, tablet girado, altura útil com teclado móvel e zoom de 200%. Não prometer teste em dispositivo físico se houve emulação.
-- Testar ordem do foco, atalho de retorno, Escape, teclado, toque, contraste, movimento reduzido, leitura sem hover, tema disponível, rolagem, caminhos de navegação e impressão. Verificar se cabeçalhos ou botões fixos encobrem o último campo e se voltar preserva contexto. Não remover o foco visível.
-- Forçar vazio, carregamento, erro recuperável, perda de rede, dado longo, ação dupla, permissão limitada e volume extremo quando pertinentes. Conferir operações originais, inclusive as raras. Rodar lint, testes e build disponíveis no projeto. Separar falhas preexistentes das introduzidas.
-- Comparar as mesmas tarefas antes/depois por ações, idas e voltas, correções, campos redigitados e ambiguidades observáveis. Medir tempo somente com condições comparáveis. Cliques automatizados não medem satisfação. Em teste com pessoas, registrar onde procuraram, onde hesitaram e o que entenderam, sem antecipar a resposta.
-- Entregar um quadro por fluxo com total previsto, redesenhado, integrado, mantido, novo, em prévia e bloqueado, sem somar eixos diferentes. Distinguir sempre superfícies de combinações com dispositivo. Identificar telas não acessadas e motivos, mesmo que o sistema esteja compilando.
+Passos: `abrir`, `clicar`, `preencher` com `texto`, `tecla`, `rolar`, `esperar` (milissegundos ou seletor), `tamanho` e `observar`. Cada observação informa diálogos abertos, campos inválidos, avisos e o que apareceu de novo desde a anterior, como sobreposição ou conteúdo fora da tela. `capturar` recorta o seletor indicado em vez de fotografar a página inteira. Guardar o roteiro junto ao trabalho: ele repete a conferência depois de cada correção.
+
+Não instala nada, recusa endereços que não sejam locais e não envia dados. Sem navegador sai com código 1, não gera arquivo e pede a rota manual. Havendo no projeto testes de interface ou uma ferramenta de automação já configurada, preferir o que existe. Emulação não é aparelho físico.
+
+### Rota manual
+
+Vale sem navegador, em aplicativo nativo e em qualquer plataforma que a ferramenta não alcança. Usar simulador, aparelho ou ferramenta de inspeção do ambiente e dizer qual foi.
+
+1. Abrir a superfície no estado em questão e fazer a tarefa até o fim.
+2. Percorrer com teclado: ordem, indicador visível, nada cobrindo o foco, saída de diálogos.
+3. Variar a largura do menor ao maior tamanho, ampliar a 200%, trocar tema e movimento reduzido.
+4. Provocar os estados que a mudança toca. A lista está em [autocrítica](critica.md).
+
+Sem nenhum meio de renderizar, registrar o que foi inspecionado só no código, deixar a validação visual pendente e não descrever aparência, foco ou comportamento como vistos.
+
+## Leitura do código
+
+~~~text
+python scripts/sinais.py PASTA_DA_INTERFACE [--detalhe] [--json]
+~~~
+
+Uma linha por arquivo com o que pede revisão: faixas de borda em várias técnicas, a mesma cor em muitos papéis, foco removido, zoom bloqueado, movimento sem redução, fonte sem fallback, `100vh` sem alternativa dinâmica e largura fixa em pixels. `--detalhe` traz motivo, alternativa e exceção de cada grupo. É leitura de texto: não vê estilos computados, temas, estados nem área visível. Um achado é um lugar para olhar, e nenhum achado não aprova o design.
+
+## Capturas comparáveis
+
+Fixar entre antes e depois: tamanho da janela, tema, dados, relógio e fuso (`--relogio`, `--fuso`), idioma, rolagem e ambiente.
+
+~~~text
+python scripts/imagens.py ANTES.png DEPOIS.png
+~~~
+
+Compara pelos pixels. Arquivos que diferem só em metadados são a mesma imagem. Pixels diferentes provam que algo mudou, não que melhorou. Captura de proposta não é resultado implementado, e evidência de um aparelho não serve a outro.
+
+## Acessibilidade e entrada
+
+Para web, os números da WCAG 2.2. Nas demais plataformas, o equivalente.
+
+| Verificar | Referência |
+| --- | --- |
+| Contraste de texto 4,5:1, texto grande 3:1, componentes e gráficos 3:1 | 1.4.3 e 1.4.11, AA |
+| Informação que não depende só de cor | 1.4.1, A |
+| Texto ampliado a 200% e conteúdo em 320 px de largura sem rolagem nas duas direções | 1.4.4 e 1.4.10, AA |
+| Foco visível e não totalmente encoberto por conteúdo fixo | 2.4.7 e 2.4.11, AA |
+| Alvo de 24 por 24 px ou espaçamento equivalente. 44 px é o critério AAA | 2.5.8 e 2.5.5 |
+| Arrastar tem alternativa de um toque | 2.5.7, AA |
+| Erro identificado em texto, com sugestão, e prevenção em ações com consequência | 3.3.1, 3.3.3 e 3.3.4 |
+| Nome, função e estado dos controles, e mensagens de estado anunciadas | 4.1.2 e 4.1.3 |
+
+## Projeto e regressão
+
+Rodar lint, testes e build do projeto e separar falhas que já existiam das introduzidas. Conferir as operações originais, inclusive as raras. Comparar a mesma tarefa antes e depois por ações, idas e voltas e campos redigitados. Afirmar ganho de tempo, peso ou latência só quando medido, com o método.
+
+Resultado válido se reaproveita. Ele vence quando muda algo de que depende: leiaute compartilhado, tokens, dados de teste, regra de negócio, largura ou tema. Nesse caso, inspecionar de novo só os contextos afetados.
+
+## O que relatar
+
+Em poucas linhas: o que mudou, onde abrir, o que foi visto renderizado e em quais tamanhos, o que ficou só no código e o que não pôde ser acessado. Em alcance integral, os números da conferência com a origem do denominador. Não usar nomes reais, endereços com tokens, credenciais nem dados pessoais em registros e capturas.

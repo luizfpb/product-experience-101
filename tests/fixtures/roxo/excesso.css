@@ -1,0 +1,5 @@
+:root { --primary:#6d28d9 }
+nav a, h2, .tag, .value, .glyph, .meta { color:var(--primary) }
+.panel { border-inline-start:4px solid var(--primary) }
+.block::before { content:""; position:absolute; inset-block:0; inset-inline-start:0; width:4px; background:var(--primary) }
+.box { box-shadow:inset 4px 0 0 var(--primary) }

@@ -1,0 +1,98 @@
+{
+  "formato": "descobertas/1",
+  "fonte": {
+    "id": "codigo",
+    "tipo": "codigo",
+    "metodo": "descobrir.py codigo",
+    "limites": "Lista de candidatas obtida do código. Não vê diálogos e abas abertos por estado, rotas montadas em tempo de execução, redirecionamentos, papéis, flags remotas nem saídas geradas no servidor. Rotas por convenção de pasta são exatas; o restante é heurístico."
+  },
+  "resumo": {
+    "arquivos_lidos": 6,
+    "por_tipo": {
+      "aba": 2,
+      "dialogo": 1,
+      "pagina": 6,
+      "saida": 2
+    },
+    "ignorados": {}
+  },
+  "itens": [
+    {
+      "chave": "aba:/equipe.html#convites",
+      "tipo": "aba",
+      "localizador": "equipe.html:6",
+      "precisao": "convencao"
+    },
+    {
+      "chave": "aba:/equipe.html#pessoas",
+      "tipo": "aba",
+      "localizador": "equipe.html:6",
+      "precisao": "convencao"
+    },
+    {
+      "chave": "dialogo:/equipe.html#pedir-permissao",
+      "tipo": "dialogo",
+      "localizador": "equipe.html:9",
+      "precisao": "convencao"
+    },
+    {
+      "chave": "pagina:/arquivo-morto.html",
+      "tipo": "pagina",
+      "localizador": "arquivo-morto.html",
+      "precisao": "convencao",
+      "rotulo": "Arquivo morto",
+      "sem_ligacao_de_entrada": true
+    },
+    {
+      "chave": "pagina:/convites.html",
+      "tipo": "pagina",
+      "localizador": "convites.html",
+      "precisao": "convencao",
+      "rotulo": "Convites antigos"
+    },
+    {
+      "chave": "pagina:/equipe.html",
+      "tipo": "pagina",
+      "localizador": "equipe.html",
+      "precisao": "convencao",
+      "rotulo": "Equipe"
+    },
+    {
+      "chave": "pagina:/index.html",
+      "tipo": "pagina",
+      "localizador": "index.html",
+      "precisao": "convencao",
+      "rotulo": "Acervo de partituras (exemplo fictício)"
+    },
+    {
+      "chave": "pagina:/obra.html",
+      "tipo": "pagina",
+      "localizador": "obra.html",
+      "precisao": "convencao",
+      "rotulo": "Obra",
+      "dinamica": true,
+      "parametros": [
+        "id"
+      ]
+    },
+    {
+      "chave": "pagina:/obras.html",
+      "tipo": "pagina",
+      "localizador": "obras.html",
+      "precisao": "convencao",
+      "rotulo": "Obras"
+    },
+    {
+      "chave": "saida:/obra.html#imprimir",
+      "tipo": "saida",
+      "localizador": "obra.html:6",
+      "precisao": "convencao"
+    },
+    {
+      "chave": "saida:/obras.html#baixar-acervo.csv",
+      "tipo": "saida",
+      "localizador": "obras.html:7",
+      "precisao": "convencao"
+    }
+  ]
+}

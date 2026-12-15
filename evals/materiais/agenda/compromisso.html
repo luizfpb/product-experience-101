@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compromisso</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<nav><a href="index.html">Semana</a><a href="novo.html">Novo compromisso</a></nav>
+<main><h1>Compromisso</h1><div class="cartao"><p class="valor">09:30–10:20 · Sala 2</p>
+<p><button onclick="document.getElementById(&quot;remarcar&quot;).showModal()">Remarcar</button> <button onclick="confirm(&quot;Tem certeza?&quot;)">Cancelar compromisso</button> <button onclick="window.print()">Imprimir comprovante</button></p></div>
+<dialog id="remarcar"><p>Novo horário <input value="09:30"></p><button onclick="this.closest(&quot;dialog&quot;).close()">OK</button></dialog></main>
+</body></html>

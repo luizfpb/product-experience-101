@@ -1,56 +1,82 @@
-# Direção de arte para um produto de uso diário
+# Direção visual
 
-## Encontrar uma assinatura reconhecível
+Este guia converte crítica em decisão. Vale para todas as áreas, inclusive menus, estados transitórios, telas de erro, impressão e exportação. As regras descrevem escolhas que enfraquecem a leitura e como refazê-las, e não detectam quem fez uma interface. Nenhuma estética é a certa de antemão: ver [criação](criacao.md) para a direção e [autocrítica](critica.md) para julgar o resultado.
 
-1. Abrir a aplicação real com dados de teste. Selecionar uma tarefa rápida, uma tela densa e uma tela quase vazia. Guardar a mesma tarefa, resolução e conteúdo para comparar as alternativas.
-2. Identificar o gesto central do produto. Em um editor, experimentar um ajuste e desfazê-lo. Em uma busca, inspecionar detalhes sem perder a seleção. Escolher uma relação central que continue reconhecível com o logo coberto e a tela em cinza.
-3. Estudar até três referências relevantes quando disponíveis. Anotar uma operação concreta, por exemplo manter seleção durante a troca de vista. Isolar o que ajuda e o que atrapalharia naquele contexto. Não montar um painel de marcas nem copiar telas, slogans ou ativos. Distinguir referências observadas de sugestões.
-4. Desenhar duas composições com os mesmos dados. Mudar a estrutura de leitura, a navegação ou o gesto principal. Uma alternativa pode colocar o objeto no centro e a outra guiar a sequência de ações. Demonstrar o custo de cada uma. Comparar nas mesmas condições. Evitar variações que só trocam tema, posição da barra ou raio dos cartões.
-5. Escolher uma gramática estável de títulos, números, divisores, superfícies, controles e movimento. Criar uma assinatura onde o produto ganha identidade e discrição onde a tarefa exige precisão. Ensaiar a assinatura em busca, configuração, erro e PDF. Um gráfico não precisa virar ornamento no login.
+## Três naturezas de achado
 
-## Veto visual
+| Natureza | O que é | O que fazer |
+| --- | --- | --- |
+| Veto editorial | Escolha que esta skill rejeita por padrão porque enfeita sem informar | Refazer na origem, salvo a exceção descrita em cada item |
+| Indício contextual | Sinal que pode ser problema ou escolha válida, conforme o produto | Olhar a tela renderizada e decidir com a tarefa em mãos |
+| Defeito funcional | Algo que impede ou dificulta o uso, como foco invisível ou alvo minúsculo | Corrigir. Preferência de estilo não justifica manter |
 
-Reprovar fundos decorativos quadriculados, pontilhados, malhas de perspectiva, tramas de blueprint e padrões repetidos de pontos, inclusive quando sutis, no escuro, em SVG, pseudo-elementos ou canvas. Remover na origem. Limitar linhas de referência de gráficos, guias de composição ou tabelas à área onde informam algo. Explicar o que cada uma ajuda a ler.
+Para cada achado, registrar a razão, a correção e quando preservar. Tratar marca aprovada como dado do projeto: propor uso disciplinado, não substituição.
 
-Reprovar a combinação automática de azul elétrico, violeta, ciano e brilhos, o degradê em títulos, os halos de IA, o neon automático em apps de tecnologia e o azul escolhido só para parecer confiável. Não resolver com uma nova combinação da moda. Derivar as cores de superfícies, identidade aprovada e estados reais. Se a marca usa um desses tons, demonstrar seu papel e propor uso disciplinado. Preservar cores semânticas consistentes entre etapas e temas. Não pintar um número de verde só porque diminuiu.
+## Distribuir a cor por função
 
-Rejeitar a tipografia de template. Evitar a escolha automática de Inter, Geist, Manrope, Space Grotesk, Poppins ou qualquer outra família recorrente. Uma fonte existente e bem ajustada pode vencer o ensaio. Comparar duas composições viáveis com fontes licenciadas disponíveis ou alternativas locais, inclusive fallback. Avaliar largura, algarismos tabulares, vírgula decimal, distinção entre 0/O e 1/l, acentos, peso óptico, densidade e quebra. Evitar microtexto em caixa alta espaçada, título gigante e fino, subtítulos genéricos e monospace decorativa. Não baixar nem substituir a fonte da marca por capricho.
+O problema mais comum não é a cor escolhida. É a mesma cor em navegação, títulos, valores, ícones, etiquetas e bordas, até não indicar mais nada.
 
-Adaptar esta prova ao idioma, ao sistema de escrita e à formatação regional do produto. Usar o tamanho e a largura reais. Comparar também com ampliação de 200%.
+1. Listar os papéis que pedem distinção neste produto: marca, ação principal, foco, seleção, navegação, categorias, estados de retorno, séries de dados.
+2. Dar a cada papel um tratamento e escrever o que a cor de marca **não** faz. Seleção, link e foco pedem sinais distintos entre si. Uma cor não deve significar duas coisas na mesma tela.
+3. Conferir apelidos de variável, transparências, tons vizinhos, temas e estados: `--destaque`, `--link` e um roxo a 12% de opacidade são a mesma família.
+4. Decidir a presença da cor pela tarefa e pela identidade: contida, reservada a um ou dois papéis, ou expressiva, em áreas maiores e intencionais. As duas são legítimas. Na dúvida, compor as duas na mesma tela e comparar.
+5. Tirar a cor. Em cinza, ação, contexto, valor e unidade precisam continuar legíveis por posição, peso, tamanho e texto. Reintroduzir os destaques um a um.
+
+Não existe proporção correta de neutro e destaque, e nenhuma cor é proibida pelo nome. Trocar o matiz e manter a distribuição não resolve. Contar seletores que usam uma variável é um sinal estático útil para saber onde olhar, nunca uma medida de área visível. Cores de estado acompanham ícone e texto, e a direção de um número não decide se ele é bom.
+
+## Faixas e marcas de borda
+
+**Veto.** Faixa colorida na lateral ou no topo de cartões, painéis e avisos, usada para dar acabamento. Aparece como borda física ou lógica, em qualquer lado e em leiautes da direita para a esquerda, como pseudo-elemento, sombra interna sem desfoque, filho posicionado, coluna estreita de grade, degradê de parada dura ou retângulo em SVG.
+
+**Correção.** Refazer a hierarquia com alinhamento, proximidade, contraste tipográfico e conteúdo. Mover a faixa para outra borda é o mesmo problema.
+
+**Preservar** quando a marca informa e não depende só da cor: indicador de foco, cursor de texto, item selecionado com outro sinal além da cor, série ou eixo de gráfico, citação, linha do tempo, erro com ícone e texto.
+
+## Fundos e superfícies
+
+- **Veto.** Padrões decorativos de fundo: quadriculado, pontilhado, malha em perspectiva, trama técnica, halos e degradês de ambiente, inclusive sutis, no tema escuro, em SVG, pseudo-elemento ou canvas. **Preservar** linhas de referência de gráfico, grade de editor e guias de tabela na área em que ajudam a ler, dizendo o que cada uma ajuda a ler.
+- **Indício.** Brilho, vidro fosco, sombra dupla, o mesmo raio em tudo, ícone dentro de quadrado dentro de cartão, cartão dentro de cartão, tudo em cápsulas, divisor em toda linha. Cada um pode servir a um produto. Juntos e repetidos, produzem telas que não distinguem o que importa. Perguntar o que cada camada separa. Se a resposta for nada, remover.
+- Derivar superfícies da função: o que é contínuo fica contínuo, o que é objeto manipulável ganha contorno, o que flutua sobre o conteúdo ganha elevação.
+
+## Tipografia
+
+**Indício.** Fonte escolhida por hábito. Inter, Geist, Poppins, Manrope e Space Grotesk são boas fontes e aparecem em toda parte porque são o primeiro resultado. O mesmo vale para a fórmula de fundo creme, serifa editorial em itálico, legendas minúsculas em monoespaçada e numeração artificial de seções. A presença de uma delas é um lembrete para conferir se houve escolha, não um defeito. Uma família já existente e bem ajustada pode vencer.
+
+Quando a escolha não for óbvia, comparar alternativas licenciadas e disponíveis no tamanho e na largura reais:
+
+- A fonte declarada carregou de fato? Conferir a fonte efetiva e o fallback, e se o leiaute salta quando ela chega.
+- Peso, ritmo e largura em texto corrido, rótulo e número. Recursos numéricos como algarismos tabulares e zero cortado costumam vir desligados e precisam ser ativados.
+- Ampliação de 200%, quebras de linha, truncamento e idiomas com palavras longas.
+- Distinção entre 0 e O, entre I, l e 1. Acentos, moedas, negativos, separador decimal e alinhamento de colunas numéricas.
+
+Adaptar a prova ao idioma e à formatação regional do produto:
 
 - Configurações de compartilhamento e colaboração
-- Revisão de permissões de edição
-- 98,7% · 1.024,0 ms · −0,8 p.p. · 03/09/2026
-- Envio pendente · Sem registro · Revisar alteração
+- 98,7% · 1.024,0 ms · −0,8 p.p. · R$ −1.250,00 · 03/09/2026
 - Arquivo 01 · Objeto O1 · Linha Il1
 
-## Substituir vícios por escolhas úteis
+Evitar microtexto em caixa alta espaçada, título gigante e fino e monoespaçada como enfeite. Não há fonte melhor para todos, e a preferida de quem escolhe pode não ser a que se lê mais depressa. Não baixar nem trocar a fonte da marca por gosto.
+
+## Tirar a aparência de demonstração
+
+Sinais de que a tela foi montada para parecer cheia e não para ser usada: quatro métricas simétricas sem relação com a tarefa, setas verdes automáticas, séries artificialmente suaves, gráfico decorativo, números redondos demais, atalhos de teclado que não existem, animação de entrada a cada visita, texto promocional em área operacional.
+
+Testar com o que o uso real traz: lista longa, nome extremo, valor negativo, falha parcial, rede lenta, acesso restrito, primeiro uso e centésimo uso. Respeitar a preferência por movimento reduzido. Preservar o detalhe expressivo que ajuda: o movimento que mostra de onde algo veio, a ilustração que explica um estado vazio, a cor que identifica uma série.
 
 | Se aparecer | Reconstruir a partir de |
 | --- | --- |
-| Saudação enorme, mascote e quatro KPIs iguais | Próxima ação, contextos recentes, busca, fila real e uma exceção verificável |
-| Cartão dentro de cartão, borda mais sombra em toda seção | Alinhamento, ritmo, superfície contínua e separação pela função |
-| Tudo em cápsulas com ícone dentro de quadrado colorido | Texto direto, contraste de escala e ícones com significado constante |
-| Gráficos para ocupar espaço, velocímetro ou anel sem referência | Pergunta, valor, unidade, referência e evolução documentada |
-| Barra lateral enorme, títulos redundantes, breadcrumb repetido | Caminho de retorno, objeto atual e ação contextual |
-| Animações decorativas de entrada em cascata | Movimento curto que preserva posição, revela origem ou indica salvamento |
+| Saudação enorme e quatro indicadores iguais | Próxima ação, contextos recentes, fila real e uma exceção verificável |
+| Cartão dentro de cartão, borda e sombra em toda seção | Alinhamento, ritmo, superfície contínua e separação pela função |
+| Gráfico para ocupar espaço, anel sem referência | Pergunta, valor, unidade, referência e evolução documentada |
+| Barra lateral enorme, títulos redundantes | Caminho de retorno, objeto atual e ação contextual |
 | Campos no centro de uma área vazia com texto motivacional | Sequência operacional, foco correto e ajuda no ponto de dúvida |
-| Linguagem de marketing e elogio automático | Descrição factual e ação possível |
 
 ## Cortesia sem propaganda
 
-Escrever como uma pessoa da equipe ajudaria no atendimento. Usar o vocabulário do produto, com o mesmo nome para a mesma ação em todas as telas. Não presumir gênero, intenção, familiaridade ou sucesso. Evitar superlativos, ícones de brilho, falsa intimidade e exclamações automáticas. Exemplos condicionados ao estado real do sistema.
+Escrever como uma pessoa da equipe ajudaria no atendimento. Usar o vocabulário do produto, com o mesmo nome para a mesma ação em todas as telas. Não presumir gênero, intenção, familiaridade ou sucesso. Evitar superlativos, ícones de brilho, falsa intimidade e exclamações automáticas.
 
-- **Retomada** — “Faltam duas etapas para concluir.” Ação “Continuar preenchimento”.
-- **Erro** — “A conexão caiu. Tentar novamente.” Acrescentar “Rascunho salvo neste dispositivo” apenas após confirmação local.
-- **Comparação** — “O método mudou em outubro. Para comparar, escolha datas com o mesmo método.” Ação “Ver datas compatíveis” quando implementada.
-- **Primeiro registro** — Exibir o resultado e a data de referência disponível. Dispensar gráfico de tendência vazio e promessas futuras.
-- **Conclusão** — “Relatório pronto para revisar.” Ação “Ver prévia”.
-
-## Revisar o resultado renderizado
-
-- Cobrir mentalmente marca, cores e nomes próprios. Se bastar trocar “pedidos” por “aulas” para servir a outro produto, procurar o que falta à tarefa central. Preservar padrões universais úteis, como busca e recuperação de conta.
-- Tirar o destaque cromático. Verificar se ação, contexto, valores e unidade ainda são legíveis. Reintroduzir os destaques um por vez.
-- Conferir a tela no primeiro uso e no centésimo. Verificar repetição de decoração, movimento, ruído de dicas e custo de tarefas frequentes. Simplificar onde necessário.
-- Revisar um mosaico de miniaturas reais por família de telas, com títulos e largura do dispositivo. Buscar repetição mecânica, inconsistências e áreas negligenciadas. Abrir cada tela em escala real para conferir o acabamento.
-- Descrever ao menos um defeito efetivamente observado, a intervenção e a evidência posterior quando houver defeitos. Sem inventar crítica para cumprir cota. Qualquer veto decorativo restante impede aprovação visual. Um script pode apontar candidatos, jamais provar autoria ou qualidade.
+- **Retomada.** "Faltam duas etapas para concluir." Ação "Continuar preenchimento".
+- **Erro.** "A conexão caiu. Tentar novamente." Acrescentar "Rascunho salvo neste dispositivo" apenas após confirmação local.
+- **Comparação.** "O método mudou em outubro. Para comparar, escolha datas com o mesmo método."
+- **Primeiro registro.** Exibir o resultado e a data de referência. Dispensar gráfico de tendência vazio e promessas.
+- **Conclusão.** "Relatório pronto para revisar." Ação "Ver prévia".

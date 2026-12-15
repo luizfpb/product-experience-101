@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Painel com vazios</title>
+<style>
+* { box-sizing: border-box } body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1c1c1c; background: #f4f4f1 }
+main { padding: 24px; display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr) } .cartao { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 24px; min-height: 420px } @media (max-width: 800px) { main { grid-template-columns: 1fr } }
+</style></head>
+<body>
+<main><div class="cartao"><p>Pedidos abertos</p><strong>12</strong></div><div class="cartao"><p>Atrasados</p><strong>3</strong></div><div class="cartao"><p>Tendência</p><svg width="120" height="40" viewBox="0 0 120 40"><path d="M0,30 L40,18 L80,24 L120,6" fill="none" stroke="#333"/></svg></div></main>
+</body></html>

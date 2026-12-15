@@ -1,0 +1,77 @@
+{
+  "formato": "descobertas/1",
+  "fonte": {
+    "id": "navegacao-observada",
+    "tipo": "navegacao",
+    "metodo": "Percurso manual pelo menu e pelas ações visíveis",
+    "limites": "Só registra o que foi visitado ou lido por quem anotou."
+  },
+  "itens": [
+    {
+      "chave": "aba:/equipe.html#convites",
+      "tipo": "aba",
+      "localizador": "Equipe > aba Convites, sem URL própria"
+    },
+    {
+      "chave": "dialogo:/equipe.html#pedir-permissao",
+      "tipo": "dialogo",
+      "localizador": "Equipe > Pessoas > Conceder acesso"
+    },
+    {
+      "chave": "estado:/equipe.html#acesso-negado",
+      "tipo": "estado",
+      "localizador": "Equipe com perfil de leitura: aviso de acesso restrito"
+    },
+    {
+      "chave": "pagina:/convites.html",
+      "tipo": "pagina",
+      "localizador": "Início > link Convites antigos",
+      "rotulo": "Convites antigos"
+    },
+    {
+      "chave": "pagina:/equipe.html",
+      "tipo": "pagina",
+      "localizador": "Menu > Equipe",
+      "rotulo": "Equipe",
+      "dispositivos": [
+        "celular",
+        "desktop"
+      ]
+    },
+    {
+      "chave": "pagina:/index.html",
+      "tipo": "pagina",
+      "localizador": "Menu > Início",
+      "rotulo": "Início",
+      "dispositivos": [
+        "celular",
+        "desktop"
+      ]
+    },
+    {
+      "chave": "pagina:/obra.html",
+      "tipo": "pagina",
+      "localizador": "Obras > abrir um item da lista",
+      "rotulo": "Obra",
+      "dispositivos": [
+        "celular",
+        "desktop"
+      ]
+    },
+    {
+      "chave": "pagina:/obras.html",
+      "tipo": "pagina",
+      "localizador": "Menu > Obras",
+      "rotulo": "Obras",
+      "dispositivos": [
+        "celular",
+        "desktop"
+      ]
+    },
+    {
+      "chave": "saida:/obras.html#baixar-acervo.csv",
+      "tipo": "saida",
+      "localizador": "Obras > Exportar CSV"
+    }
+  ]
+}

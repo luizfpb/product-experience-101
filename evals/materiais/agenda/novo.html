@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Novo compromisso</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<nav><a href="index.html">Semana</a><a href="novo.html">Novo compromisso</a></nav>
+<main><h1>Novo compromisso</h1><form class="cartao" onsubmit="return false">
+<p><label>Pessoa <input name="pessoa"></label></p>
+<p><label>Dia <input name="dia" type="date" value="2026-03-09"></label> <label>Início <input name="inicio" value="09:30"></label> <label>Duração <select name="duracao"><option>50 min</option><option>80 min</option></select></label></p>
+<p><label>Sala <select name="sala"><option>Sala 1</option><option>Sala 2</option></select></label></p>
+<p><button onclick="this.disabled=true;setTimeout(()=>this.disabled=false,800)">Salvar</button></p></form></main>
+</body></html>

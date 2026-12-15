@@ -1,0 +1,19 @@
+[
+  {"id": "inicio", "dispositivo": "celular", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "inicio", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "obras", "dispositivo": "celular", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "obras", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "obras-exportar", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "obra", "dispositivo": "celular", "status": "pendente", "motivo": "Planejado: a obra sem partes não diz o que falta nem como cadastrar", "decisao": "redesenhada"},
+  {"id": "obra", "dispositivo": "desktop", "status": "pendente", "motivo": "Planejado: a obra sem partes não diz o que falta nem como cadastrar", "decisao": "redesenhada"},
+  {"id": "obra-impressa", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "equipe", "dispositivo": "celular", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "equipe", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "equipe-convites", "dispositivo": "celular", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "equipe-convites", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "equipe-permissao", "dispositivo": "celular", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "equipe-permissao", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "convites-antigos", "dispositivo": "desktop", "status": "pendente", "motivo": "Planejado: levar as duas ações para a aba Convites de Equipe e redirecionar o link do Início", "decisao": "integrada"},
+  {"id": "equipe-acesso-negado", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"},
+  {"id": "conceder-acesso", "dispositivo": "desktop", "status": "pendente", "motivo": "Ainda não inspecionada neste lote"}
+]

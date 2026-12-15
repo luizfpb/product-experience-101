@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Editor</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<nav><a href="index.html">Projetos</a><a href="editor.html?p=1">Editor</a><a href="exportar.html">Exportar</a></nav>
+<main><h1>Entrevista com a luthier — corte 2</h1><div class="cartao"><table>
+<tr><th>#</th><th>Entra</th><th>Sai</th><th>Texto</th><th></th></tr>
+<tr><td>12</td><td><input value="00:01:04,200" size="12"></td><td><input value="00:01:07,900" size="12"></td><td><textarea rows="2" cols="42">A madeira precisa descansar por três invernos antes do primeiro corte.</textarea></td><td><button>Dividir</button> <button>Unir à próxima</button></td></tr>
+<tr><td>13</td><td><input value="00:01:07,400" size="12"></td><td><input value="00:01:09,000" size="12"></td><td><textarea rows="2" cols="42">Três?</textarea></td><td><button>Dividir</button> <button>Unir à próxima</button></td></tr>
+<tr><td>14</td><td><input value="00:01:09,000" size="12"></td><td><input value="00:01:16,500" size="12"></td><td><textarea rows="2" cols="42">Três. E mesmo assim, de cada dez tábuas, eu aproveito duas, às vezes só uma, dependendo de como o veio se comportou na secagem.</textarea></td><td><button>Dividir</button> <button>Unir à próxima</button></td></tr></table>
+<p><button>Desfazer</button> <button onclick="document.getElementById(&quot;buscar&quot;).showModal()">Localizar e substituir</button></p></div>
+<dialog id="buscar"><input placeholder="Localizar"> <input placeholder="Substituir"> <button onclick="this.closest(&quot;dialog&quot;).close()">Substituir tudo</button></dialog></main>
+</body></html>

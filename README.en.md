@@ -30,7 +30,13 @@ Alternatively, copy the full [skill folder](skills/product-experience-101) into 
 - Inspect number formatting, units, gaps, changing definitions and chart selection.
 - Check focus, keyboard access, touch, zoom and reduced motion.
 - Separate mockups, implemented changes, blocked screens and verified results.
+- For whole-app requests, reconcile the screen list against an independent discovery source and record a decision for every screen, including the ones kept as they are.
+- Assign colour by role so a brand accent does not end up on everything.
+- Design each device category on its own terms (phone, tablet, desktop, large monitors) and look for space that does no work: content locked in a narrow central strip, near-empty cards, a tablet treated as a stretched phone, a column or action that disappears at one size.
+- Explore alternatives in proportion to real creative uncertainty, with no fixed number of options, and question the house style the skill itself would repeat.
+- Judge the rendered result in use, including states reached after clicks and form errors, then fix the cause and look again.
+- Work directly: the process is proportional to the request, with no intermediate documents or approval requests for local, reversible decisions.
 
-The optional Python 3.10+ tools use only the standard library. Run `python -m unittest discover -s tests -v` from the repository root. One tool locates source patterns worth inspecting. The other checks inventory records and PNG evidence. Neither certifies accessibility, authorship or design quality. A working application or preview is needed to verify rendered interactions.
+The optional Python 3.10+ tools use only the standard library. Run `python -m unittest discover -s tests -v` from the repository root. They locate source patterns worth inspecting, list candidate screens from code, reconcile discoveries with inventory and evidence, compare screenshots by pixels and, when a Chromium browser is already installed, inspect rendered local pages. None certifies accessibility, authorship or design quality. A working application or preview is needed to verify rendered interactions.
 
 Copyright (c) 2026 [@luizfpb](https://github.com/luizfpb). [MIT](LICENSE).

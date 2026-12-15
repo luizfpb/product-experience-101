@@ -11,6 +11,23 @@ Usar este guia para descobrir o comportamento que a interface deve facilitar. As
 5. Quais ações são frequentes, quais são raras e quais dependem de permissão?
 6. Que evidência mostraria que a tarefa ficou mais clara ou menos trabalhosa?
 
+## O que muda o desenho
+
+Antes de aplicar um padrão conhecido, situar o produto nestas dimensões. Elas pesam mais que o segmento.
+
+| Dimensão | Um extremo | O outro extremo |
+| --- | --- | --- |
+| Frequência | Uso raro: a tela precisa explicar e conduzir | Uso diário: velocidade, atalhos e posição estável valem mais que explicação |
+| Experiência | Pessoa leiga: vocabulário comum e padrões seguros | Especialista: vocabulário do ofício, densidade e controle |
+| Volume | Poucos itens: mostrar tudo | Milhares: busca, filtro, lote, seleção persistente e desempenho |
+| Risco | Erro barato: desfazer | Erro caro ou irreversível: prévia do efeito, confirmação com o objeto nomeado, registro |
+| Privacidade | Dado público | Dado sensível: cuidado com tela compartilhada, endereço, notificação e exportação |
+| Ambiente | Mesa, tela grande, atenção inteira | Em pé, luz forte, uma mão, luvas, ruído, rede instável |
+
+Nem todo produto é um painel web com assinatura. Um catálogo científico pede citação estável, comparação e procedência. Uma loja pede total e condições visíveis cedo. Uma ferramenta de edição pede o objeto no centro e ajustes reversíveis. Um sistema administrativo pede alcance da mudança e trilha do que foi feito. Um aplicativo de coleta em campo pede poucos toques e tolerância a interrupção. O resultado certo para cada um não se parece com os outros.
+
+- **Continuidade entre aparelhos.** Só prometer quando o produto demonstra: abrir no segundo aparelho e conferir o que de fato foi preservado.
+
 ## Famílias de tarefas
 
 | Contexto | Algo a observar | Interação para experimentar | Caso difícil |
@@ -33,18 +50,5 @@ Em outro domínio, construir uma linha nova baseada em uma situação observada.
 ## Ajustar à plataforma
 
 - **Web** — verificar URL compartilhável quando apropriado, voltar e avançar, recarregamento, teclado e foco. Não incluir informações sensíveis no endereço.
-- **Celular** — considerar alcance de uma mão, teclado aberto, áreas seguras, leitor de tela e retorno do segundo plano. Não depender exclusivamente de gestos ocultos.
-- **Tablet** — testar rotação, painel dividido e alternância entre toque e teclado. Não servir sempre uma cópia do desktop.
-- **Desktop** — considerar redimensionamento, múltiplas janelas, atalhos existentes, arquivos locais e ações em lote. Expor alternativas aos atalhos.
+- **Celular, tablet e computador** — o desenho de cada um está em [adaptação](adaptacao.md) e [celular e tablet](toque.md).
 - **Outros dispositivos** — descobrir método de entrada, distância de leitura, limites de processamento e retorno de foco. Em interfaces de voz, usar confirmação audível e repetição quando necessário. Não exigir um navegador para avaliar o que é nativo.
-
-## Exemplo de transformação
-
-Uma pessoa aplica três filtros, abre um item, verifica um detalhe e volta. Os filtros desaparecem. A hipótese é que manter o contexto evita refazer a busca.
-
-- Alternativa A — preservar consulta, posição e foco na navegação entre lista e detalhe. Boa candidata para largura limitada.
-- Alternativa B — manter a seleção em lista e abrir um painel de inspeção que também permita seguir ao próximo item. Boa candidata para revisão em sequência.
-- Teste — usar o mesmo conjunto fictício, escolher um item no meio da lista, voltar e selecionar o seguinte com teclado ou toque. Observar quais ações precisaram ser repetidas. Repetir após remoção do item e em uma lista vazia.
-- Critério — reconhecer o contexto de volta, encontrar o próximo item e poder remover os filtros sem procurar uma saída. Verificar se o caso de uma única consulta também continua simples.
-
-Só relatar economia de ações depois de executar os dois caminhos. Uma hipótese de projeto não é um resultado de pesquisa.

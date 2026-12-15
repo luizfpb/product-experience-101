@@ -1,0 +1,11 @@
+# Navegação observada com a conta de teste, em desktop e celular.
+# chave | localizador | rótulo opcional | dispositivos opcionais
+pagina:/index.html | Menu > Início | Início | celular, desktop
+pagina:/obras.html | Menu > Obras | Obras | celular, desktop
+pagina:/obra.html | Obras > abrir um item da lista | Obra | celular, desktop
+pagina:/equipe.html | Menu > Equipe | Equipe | celular, desktop
+pagina:/convites.html | Início > link Convites antigos | Convites antigos
+aba:/equipe.html#convites | Equipe > aba Convites, sem URL própria
+dialogo:/equipe.html#pedir-permissao | Equipe > Pessoas > Conceder acesso
+estado:/equipe.html#acesso-negado | Equipe com perfil de leitura: aviso de acesso restrito
+saida:/obras.html#baixar-acervo.csv | Obras > Exportar CSV

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sensores (fictício)</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<nav><a href="index.html">Painel</a><a href="estacao.html?e=norte">Estações</a></nav>
+<main><h1>Saúde da coleta</h1>
+<div class="cartao"><span class="rotulo">Taxa de leituras válidas</span><p class="valor">87,3% <span style="color:green">▲ 12%</span></p></div>
+<div class="cartao"><span class="rotulo">Temperatura média</span><p class="valor">21,2 °C</p></div>
+<div class="cartao"><span class="rotulo">Tendência</span><svg viewBox="0 0 300 60" width="300" height="60"><path d="M0,40 C60,10 120,50 180,20 S260,30 300,10" fill="none" stroke="#6d28d9" stroke-width="2"/></svg></div>
+<div class="cartao"><table id="t"><tr><th>Dia</th><th>Estação</th><th>Válidas</th><th>Taxa</th><th>Temp.</th></tr></table>
+<p><a download href="leituras.json">Exportar</a></p></div></main>
+<script>fetch("leituras.json").then(r=>r.json()).then(d=>{for(const l of d.linhas){const tr=document.createElement("tr");tr.innerHTML=`<td>${l.dia}</td><td><a href="estacao.html?e=${l.estacao}">${l.estacao}</a></td><td>${l.validas}</td><td>${(100*l.validas/l.esperadas||0).toFixed(1)}%</td><td>${l.temperatura_mediana||0}</td>`;document.getElementById("t").append(tr)}})</script>
+</body></html>

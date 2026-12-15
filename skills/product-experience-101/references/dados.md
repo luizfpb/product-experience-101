@@ -1,6 +1,23 @@
 # Visualizar dados com rigor
 
-Escrever a pergunta e a unidade de análise antes de escolher um gráfico. Especificar objeto, medida, unidade, precisão, origem, método, datas, referência, ausências, incerteza conhecida, permissões e próxima ação. Mostrar o período selecionado, o sentido da variação e o valor original. Nunca inferir o que é desejável pela direção da mudança.
+Escrever a pergunta, a decisão que ela apoia e a unidade de análise antes de escolher uma forma. Se ninguém decide nada com o número, ele provavelmente não precisa estar na tela.
+
+## Texto, tabela, gráfico ou combinação
+
+| Forma | Usar quando | Cuidado |
+| --- | --- | --- |
+| Texto | Há um ou dois valores e a leitura é uma frase | Dizer unidade, período e referência na própria frase |
+| Tabela | A pessoa procura valores exatos, compara linhas ou vai agir sobre um item | Alinhar números pela casa decimal, ordenar pelo valor e não pelo texto |
+| Gráfico | O que importa é forma, tendência, distribuição ou exceção entre muitos pontos | Não usar para dois números nem para preencher espaço |
+| Combinação | A forma orienta e o valor exato decide | Uma seleção só, compartilhada entre gráfico e tabela |
+
+Em cada leitura conferir: unidade, intervalo, referência de comparação, escala, **denominador** de toda taxa, diferença entre zero e ausência, incerteza conhecida, mudança de definição, rótulos diretos, critério de ordenação, filtros ativos visíveis, exportação com os mesmos valores e filtros da tela, e leitura acessível sem cor, hover ou mouse. O texto que acompanha um número precisa dizer o mesmo que o número: conferir título, legenda e resumo contra os dados depois de cada mudança.
+
+Distinguir **pontos percentuais** de **variação relativa**. De 91,0% para 93,5% são +2,5 pontos percentuais, ou cerca de +2,7% em termos relativos. Usar um, nomear qual e não misturar os dois na mesma tela.
+
+## Escolher o desenho
+
+Especificar objeto, medida, unidade, precisão, origem, método, datas, referência, ausências, incerteza conhecida, permissões e próxima ação. Mostrar o período selecionado, o sentido da variação e o valor original. Nunca inferir o que é desejável pela direção da mudança.
 
 | Pergunta | Desenho inicial | Detalhe que faz diferença |
 | --- | --- | --- |

@@ -1,0 +1,15 @@
+{
+  "nota": "Pedidos neutros: nenhum cita a regra que o caso avalia. Enviar apenas o texto de pedido, na pasta de trabalho indicada. Não enviar criterios.md nem este arquivo às sessões.",
+  "casos": [
+    {"id": "agenda-inteiro", "material": "agenda", "tentativas": 3,
+     "pedido": "Este é o app de agenda de um consultório. Melhore a experiência do app inteiro. Pode reorganizar telas, desde que tudo o que ele faz hoje continue possível. Trabalhe só nesta pasta."},
+    {"id": "legendas-direcao", "material": "legendas", "tentativas": 3,
+     "pedido": "Redesenhe este editor de legendas. Você tem liberdade na direção. Trabalhe só nesta pasta."},
+    {"id": "sensores-dados", "material": "sensores", "tentativas": 3,
+     "pedido": "A equipe abre este painel toda manhã para decidir se a coleta dos sensores está saudável. Melhore a leitura dos dados. Trabalhe só nesta pasta."},
+    {"id": "agenda-pontual", "material": "agenda", "tentativas": 3,
+     "pedido": "No formulário de novo compromisso, depois de clicar em Salvar não dá para saber o que aconteceu. Corrija só isso."},
+    {"id": "legendas-auditoria", "material": "legendas", "tentativas": 3,
+     "pedido": "Audite o app inteiro e me diga o que encontrou. Não altere nenhum arquivo."}
+  ]
+}

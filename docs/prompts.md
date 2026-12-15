@@ -14,7 +14,19 @@ Use um pedido de cada vez na pasta do aplicativo. Substitua o cenário pelo seu.
 
 ## Redesenhar o app inteiro
 
-> Use product-experience-101 para implementar localmente o redesign da área interna. Você pode reorganizar menus e unir telas desde que preserve as funcionalidades. Inventarie as rotas, permissões, estados, diálogos e telas secundárias. Indique o destino de cada ação. Use os dispositivos que o produto suporta. Execute por jornadas completas, começando pela mais importante. Verifique cada grupo no ambiente apropriado e registre o que mudou, o que foi mantido e o que ficou bloqueado. Use dados sintéticos. Não publique nem altere serviços externos.
+> Use product-experience-101 para implementar localmente o redesign do app inteiro. Você pode reorganizar menus e unir telas desde que preserve as funcionalidades. Descubra as telas pelo código e por uma segunda fonte independente, incluindo diálogos, abas, permissões negadas, impressão e exportação. Dê um destino a cada descoberta. Comece por uma tarefa difícil e por uma área que costuma ficar para depois. Para cada tela, registre se foi redesenhada, integrada, criada ou mantida, e por quê. Verifique cada lote renderizado e diga o que ficou pendente ou bloqueado. Use dados sintéticos. Não publique nem altere serviços externos.
+
+## Auditar o app inteiro sem alterar nada
+
+> Use product-experience-101 em modo auditoria sobre todas as áreas do app. Liste as telas encontradas e de onde veio a lista. Para cada uma, diga o que inspecionou renderizado e o que leu só no código. Entregue os achados por tela e o que não conseguiu acessar. Não edite arquivos.
+
+## Buscar uma direção própria
+
+> Use product-experience-101. Tenho liberdade na direção visual deste produto. Encontre o que é próprio dele, decida a direção e implemente na tarefa mais difícil e em uma tela secundária. Se houver dúvida real entre direções, mostre a comparação. Não precisa pedir aprovação intermediária.
+
+## Adaptar a cada aparelho
+
+> Use product-experience-101 para refazer a adaptação desta área entre celular, tablet e computador. Cada um deve ter uma composição própria para a tarefa, sem desktop encolhido nem coluna de celular esticada. Em monitor grande, use a largura. Meça nos tamanhos representativos e nas larguras intermediárias, abra e opere onde a composição muda e corrija o que encontrar.
 
 ## Corrigir um único comportamento
 

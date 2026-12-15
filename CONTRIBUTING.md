@@ -5,7 +5,7 @@ Uma contribuição é mais fácil de avaliar quando começa com um pedido que ou
 1. Abra uma issue com o cenário, o resultado observado e a mudança esperada. Remova dados pessoais, URLs privadas, credenciais e capturas de produção.
 2. Crie uma branch curta a partir da versão atual da branch principal. Para contribuir de outra conta, trabalhe em um fork.
 3. Edite a fonte em [skills/product-experience-101](skills/product-experience-101). Mantenha as orientações centrais concisas. Coloque detalhes específicos de tarefa nas referências e adicione um link no arquivo de entrada.
-4. Rode a suíte abaixo. Para mudanças de comportamento, compare o caso novo e pelo menos um cenário anterior em [docs/cenarios.md](docs/cenarios.md). Informe os limites do teste.
+4. Rode a suíte abaixo. Para mudanças de comportamento, compare o caso novo e pelo menos um cenário anterior em [docs/cenarios.md](docs/cenarios.md) ou siga o [roteiro de avaliação](evals/README.md). Informe os limites do teste e marque como pendente o que não foi executado.
 5. Atualize a documentação de uso e o histórico quando a mudança afetar usuários. Abra um pull request com a tarefa, a alteração e a evidência da melhoria.
 
 ~~~sh

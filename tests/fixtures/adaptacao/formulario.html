@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Formulário com erro</title>
+<style>
+* { box-sizing: border-box } body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1c1c1c; background: #f4f4f1 }
+main { padding: 24px; max-width: 560px } .campo { position: relative; margin-bottom: 12px } label { display: block } input { width: 100%; padding: 10px; font: inherit } .erro { position: absolute; top: 100%; left: 0; color: #a00; display: none } .campo.invalido .erro { display: block } button { padding: 10px 16px; font: inherit }
+</style></head>
+<body>
+<main><h1>Convidar pessoa</h1><form novalidate onsubmit="event.preventDefault(); for (const c of this.querySelectorAll(&quot;.campo&quot;)) { const i = c.querySelector(&quot;input&quot;), ruim = !i.value.trim(); c.classList.toggle(&quot;invalido&quot;, ruim); i.setAttribute(&quot;aria-invalid&quot;, ruim) }"><div class="campo"><label for="n">Nome completo</label><input id="n"><span class="erro" role="alert">Informe o nome completo da pessoa convidada</span></div><div class="campo"><label for="m">Endereço de e-mail</label><input id="m" type="email"><span class="erro" role="alert">Informe um endereço de e-mail válido</span></div><button id="enviar">Enviar convite</button></form></main>
+</body></html>

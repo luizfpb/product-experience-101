@@ -1,0 +1,3 @@
+body { font-family: system-ui, sans-serif; margin: 1rem }
+nav a { margin-inline-end: 1rem }
+[role=tabpanel][hidden] { display: none }

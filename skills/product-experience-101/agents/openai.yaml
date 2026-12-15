@@ -1,4 +1,4 @@
 interface:
   display_name: "Product Experience 101"
-  short_description: "Audit and redesign app workflows, screens and data views"
+  short_description: "Audit and redesign app workflows, screens and data views, up to the whole app"
   default_prompt: "Use $product-experience-101 to audit a complete user journey in this app, identify where people lose context and propose a testable redesign."
