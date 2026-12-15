@@ -48,7 +48,7 @@ Sem nenhum meio de renderizar, registrar o que foi inspecionado só no código, 
 python scripts/sinais.py PASTA_DA_INTERFACE [--detalhe] [--json]
 ~~~
 
-Uma linha por arquivo com o que pede revisão: faixas de borda em várias técnicas, a mesma cor em muitos papéis, foco removido, zoom bloqueado, movimento sem redução, fonte sem fallback, `100vh` sem alternativa dinâmica e largura fixa em pixels. `--detalhe` traz motivo, alternativa e exceção de cada grupo. É leitura de texto: não vê estilos computados, temas, estados nem área visível. Um achado é um lugar para olhar, e nenhum achado não aprova o design.
+Agrupa por arquivo faixas de borda, cor em muitos papéis, padrões de fundo, símbolos recorrentes em rótulos distintos, foco removido, zoom bloqueado, movimento sem redução, fonte sem fallback, `100vh` sem alternativa dinâmica e largura fixa em pixels. `--detalhe` traz motivo, alternativa e exceção de cada grupo. O código não revela a aparência da textura, o sentido do ícone, estilos computados, temas, estados ou área visível. Ausência de alertas não aprova o design.
 
 ## Capturas comparáveis
 

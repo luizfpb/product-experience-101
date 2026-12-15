@@ -106,6 +106,47 @@ class ReminderTests(unittest.TestCase):
         self.assertNotIn("veto editorial", saida)
         self.assertNotIn("defeito funcional", saida)
 
+    def test_texture_technique_alone_is_not_a_veto(self):
+        for texto, nome in (
+            ('<svg><pattern id="fibra" width="32" height="32"></pattern></svg>', "papel.svg"),
+            (".serie { background: repeating-linear-gradient(45deg, black, transparent 4px) }", "grafico.css"),
+            (".tecido { background: linear-gradient(red, blue), linear-gradient(white, black) }", "marca.css"),
+        ):
+            with self.subTest(nome=nome):
+                achados, _ = self.scan(texto, nome)
+                self.assertEqual({g["natureza"] for g in achados.values()}, {"indício contextual"})
+
+    def test_named_grids_and_dots_keep_editorial_veto_and_functional_exception(self):
+        achados, _ = self.scan(".hero-grid {}\n.bg-dots {}\n.editor .grid-overlay {}\n")
+        trama = achados["trama"]
+        self.assertEqual(trama["natureza"], "veto editorial")
+        self.assertEqual([a["linha"] for a in trama["ocorrencias"]], [1, 2, 3])
+        self.assertEqual(trama["ocorrencias"][-1]["classe"], "funcional provável")
+
+    def test_layout_and_background_classes_do_not_form_a_pattern(self):
+        achados, _ = self.scan('<div class="hero grid bg-white"></div>\n'
+                               '<div class="grid bg-surface"></div>\n'
+                               '<div class="dark:bg-dotted"></div>', "painel.html")
+        self.assertEqual([a["linha"] for a in achados["trama"]["ocorrencias"]], [3])
+
+    def test_recurring_symbols_on_distinct_labels_are_contextual(self):
+        achados, saida = self.scan(
+            '<h2>🚀 Projetos</h2>\n<Button>\n  <Sparkles aria-hidden="true" /> Resumir\n</Button>\n'
+            '<a href="/novo">✨ Criar</a> <button>💡 Sugerir</button>', "acoes.tsx")
+        grupo = achados["simbolos-em-rotulos"]
+        self.assertEqual(grupo["natureza"], "indício contextual")
+        self.assertEqual([a["linha"] for a in grupo["ocorrencias"]], [1, 2, 5, 5])
+        self.assertIn("acoes.tsx", saida)
+        self.assertTrue(all(a["incerteza"] for a in grupo["ocorrencias"]))
+
+    def test_isolated_symbol_content_reactions_and_same_action_are_ignored(self):
+        achados, _ = self.scan(
+            '<h2>✨ Novidades</h2><h2>✨ Novidades</h2>\n'
+            '<p>🚀 Partiu</p><button aria-label="Reagir">💡</button>\n'
+            '<!-- <button>🎯 Filtrar</button> --><button><Search /> Buscar</button>\n'
+            '<button>{mensagem}</button><div title="⭐ Favoritos"></div>', "feed.tsx")
+        self.assertNotIn("simbolos-em-rotulos", achados)
+
     def test_functional_defects_are_named_as_such(self):
         achados, _ = self.scan("a:focus { outline: none }\n.x { transition: all .3s }\n")
         self.assertEqual(achados["foco-removido"]["natureza"], "defeito funcional provável")

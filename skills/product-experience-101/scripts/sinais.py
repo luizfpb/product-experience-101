@@ -23,14 +23,19 @@ FOLHAS = {".css", ".scss", ".sass", ".less"}
 IGNORAR = {"vendor", "node_modules", "coverage", "build", "dist", "out", "target",
            "__pycache__", "generated", "storybook-static"}
 REGRAS = {
-    "trama": r"(?:bg|background|hero|surface|pattern|mask)[-_ ]?(?:grid|dots?|mesh|blueprint)|(?:grid|dots?|mesh|blueprint)[-_ ]?(?:bg|background|pattern|overlay)|<pattern\b|repeating-(?:linear|radial)-gradient|linear-gradient[^;{}]*?linear-gradient",
-    "camadas": r"radial-gradient|(?:linear|conic)-gradient|bg-(?:gradient|linear|radial|conic)-|feGaussianBlur|backdrop-filter|backdrop-blur|text-transparent\b",
+    "trama": (r"(?<![a-z0-9])(?:(?:bg|background|hero|surface|pattern|mask)[-_]?(?:grid|dots?|dotted|mesh|blueprint)"
+              r"|(?:grid|dots?|dotted|mesh|blueprint)[-_]?(?:bg|background|pattern|overlay))(?![a-z0-9])"),
+    "camadas": r"<pattern(?=[\s/>])|(?:repeating-)?(?:linear|radial|conic)-gradient|bg-(?:gradient|linear|radial|conic)-|feGaussianBlur|backdrop-filter|backdrop-blur|text-transparent\b",
     "estilo-tipografico": r"\b(?:Inter|Geist|Manrope|Poppins|Space Grotesk|Space_Grotesk)\b|tracking-(?:widest|wider)|letter-spacing\s*:\s*(?:0?\.[12]\d*em|[2-9]px)",
     "paleta": r"\b(?:from|to|via|bg|text)-(?:violet|purple|cyan|indigo|fuchsia|lime)-\d|#(?:6366f1|8b5cf6|a855f7|06b6d4|00ffff|a3e635)\b",
     "cartoes-e-capsulas": r"<(?:Card|Badge|Pill|StatCard|MetricCard)\b|rounded-(?:full|[23]xl)|border-radius\s*:\s*(?:999|50%)",
     "texto-generico": r"desbloqueie (?:o |seu )?potencial|eleve (?:sua|seu)|próximo nível|revolucione|experiência única|insights poderosos|potencializado por ia|tudo em um só lugar|unlock your potential|elevate your|next level|powered by ai"
 }
 PADROES = [(k, re.compile(v, re.I)) for k, v in REGRAS.items()]
+ROTULO_COM_SIMBOLO = re.compile(
+    r"<(h[1-6]|button|a)(?:\s[^<>]*)?>\s*"
+    r"(?:([🚀💡⭐🌟✨⚡🧠🏆🎯]\ufe0f?)|<(Sparkles(?:Icon)?)(?:\s[^<>]*)?/>)"
+    r"\s*([^\W\d_][^<>{}]*)</\1\s*>", re.I)
 GUIA = {
     "faixa": ("veto editorial",
               "Faixa colorida na borda de um bloco costuma enfeitar sem informar e entrega a hierarquia à cor.",
@@ -63,11 +68,15 @@ GUIA = {
                            "A pilha de fontes não termina em família genérica. Se a fonte não carregar, o resultado é imprevisível.",
                            "Declarar um fallback de métricas próximas e uma família genérica.",
                            "A fonte é do sistema e existe em todas as plataformas atendidas."),
-    "trama": ("veto editorial", "Padrão repetido de fundo compete com o conteúdo.",
-              "Remover na origem. Manter linhas só onde ajudam a ler.",
+    "trama": ("veto editorial", "O nome sugere grade, pontilhado ou malha técnica de fundo.",
+              "Se a trama for decorativa, remover na origem.",
               "É linha de referência de gráfico, grade de editor, régua ou tabela."),
-    "camadas": ("indício contextual", "Degradês, brilhos e desfoques podem ser enfeite automático.",
-                "Derivar superfícies da identidade e do estado real.", "A camada separa conteúdo de fato ou é da marca aprovada."),
+    "camadas": ("indício contextual", "Um padrão SVG, degradê ou desfoque pode ter usos distintos.",
+                "Comparar com e sem a camada. Remover grades, pontilhados genéricos e halos usados como enfeite.",
+                "A camada distingue dados ou superfícies, ou melhora o acabamento sem prejudicar o uso."),
+    "simbolos-em-rotulos": ("indício contextual", "Rótulos distintos começam com emojis ou ícones de brilho.",
+                            "Conferir se cada símbolo ajuda a reconhecer a ação. Experimentar só o texto.",
+                            "O símbolo tem sentido preciso ou combina com o público, o conteúdo ou a interação social."),
     "estilo-tipografico": ("lembrete", "Fonte ou espaçamento muito recorrente. A declaração não diz se a composição funciona.",
                            "Comparar duas composições com o conteúdo real e conferir a fonte efetivamente carregada.",
                            "A família atende à tarefa: algarismos tabulares, distinção de 0/O e Il1, acentos e largura."),
@@ -292,6 +301,7 @@ def analisar(caminhos):
             else:
                 for m in re.finditer(r"<style\b[^>]*>(.*?)</style>", texto, re.S | re.I):
                     folhas.append((p, m.group(1), texto.count("\n", 0, m.start(1))))
+                simbolos(p, texto, achar)
                 utilitarios(p, linhas, achar, familia_de)
     variaveis = {}
     for p, texto, _ in folhas:
@@ -345,6 +355,21 @@ def analisar(caminhos):
         for item in grupos["estilo-tipografico"]:
             item["incerteza"] += ". Nenhum recurso tipográfico numérico foi encontrado nos arquivos lidos"
     return grupos, ignorados, len(vistos)
+
+
+def simbolos(p, texto, achar):
+    """Só prefixos explícitos de rótulos estáticos distintos no mesmo arquivo."""
+    rotulos = {}
+    linha, pos = 1, 0
+    for m in ROTULO_COM_SIMBOLO.finditer(texto):
+        linha += texto.count("\n", pos, m.start())
+        pos = m.start()
+        tag, emoji, icone, rotulo = m.groups()
+        rotulos.setdefault(" ".join(rotulo.split()).casefold(), (linha, tag, emoji or icone))
+    if len(rotulos) > 1:
+        for linha, tag, simbolo in rotulos.values():
+            achar("simbolos-em-rotulos", p, linha, "", f"<{tag}> {simbolo}", "indeterminado",
+                  incerteza="a repetição no código não revela o sentido nem a frequência na tela")
 
 
 def utilitarios(p, linhas, achar, familia_de):

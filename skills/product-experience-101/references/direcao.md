@@ -1,6 +1,6 @@
 # Direção visual
 
-Este guia converte crítica em decisão. Vale para todas as áreas, inclusive menus, estados transitórios, telas de erro, impressão e exportação. As regras descrevem escolhas que enfraquecem a leitura e como refazê-las, e não detectam quem fez uma interface. Nenhuma estética é a certa de antemão: ver [criação](criacao.md) para a direção e [autocrítica](critica.md) para julgar o resultado.
+Vale para toda a interface, inclusive navegação, menus, formulários, tabelas, modais, configurações, notificações, erros, estados vazios e transitórios, impressão e exportação. Julgar sem inferir autoria. Ver [criação](criacao.md) e [autocrítica](critica.md).
 
 ## Três naturezas de achado
 
@@ -22,7 +22,7 @@ O problema mais comum não é a cor escolhida. É a mesma cor em navegação, t�
 4. Decidir a presença da cor pela tarefa e pela identidade: contida, reservada a um ou dois papéis, ou expressiva, em áreas maiores e intencionais. As duas são legítimas. Na dúvida, compor as duas na mesma tela e comparar.
 5. Tirar a cor. Em cinza, ação, contexto, valor e unidade precisam continuar legíveis por posição, peso, tamanho e texto. Reintroduzir os destaques um a um.
 
-Não existe proporção correta de neutro e destaque, e nenhuma cor é proibida pelo nome. Trocar o matiz e manter a distribuição não resolve. Contar seletores que usam uma variável é um sinal estático útil para saber onde olhar, nunca uma medida de área visível. Cores de estado acompanham ícone e texto, e a direção de um número não decide se ele é bom.
+Não existe proporção correta de neutro e destaque, e nenhuma cor é proibida pelo nome. Trocar o matiz e manter a distribuição não resolve. Contar seletores que usam uma variável é um sinal estático útil para saber onde olhar, nunca uma medida de área visível. Cores de estado acompanham texto e, quando útil, ícone. A direção de um número não decide se ele é bom.
 
 ## Faixas e marcas de borda
 
@@ -32,11 +32,20 @@ Não existe proporção correta de neutro e destaque, e nenhuma cor é proibida 
 
 **Preservar** quando a marca informa e não depende só da cor: indicador de foco, cursor de texto, item selecionado com outro sinal além da cor, série ou eixo de gráfico, citação, linha do tempo, erro com ícone e texto.
 
-## Fundos e superfícies
+## Fundos, superfícies e texturas
 
-- **Veto.** Padrões decorativos de fundo: quadriculado, pontilhado, malha em perspectiva, trama técnica, halos e degradês de ambiente, inclusive sutis, no tema escuro, em SVG, pseudo-elemento ou canvas. **Preservar** linhas de referência de gráfico, grade de editor e guias de tabela na área em que ajudam a ler, dizendo o que cada uma ajuda a ler.
-- **Indício.** Brilho, vidro fosco, sombra dupla, o mesmo raio em tudo, ícone dentro de quadrado dentro de cartão, cartão dentro de cartão, tudo em cápsulas, divisor em toda linha. Cada um pode servir a um produto. Juntos e repetidos, produzem telas que não distinguem o que importa. Perguntar o que cada camada separa. Se a resposta for nada, remover.
+- **Veto.** Quadriculado, pontilhado genérico, malha em perspectiva, trama tecnológica, halos e degradês de ambiente como decoração, mesmo sutis, no tema escuro, em SVG, pseudo-elemento ou canvas. Preservar linhas de gráfico, grades de editor e guias de tabela onde ajudam a ler.
+- **Indício.** Brilho, vidro fosco, sombra dupla, o mesmo raio em tudo, cartão dentro de cartão, tudo em cápsulas, divisor em toda linha. Quando se acumulam e apagam a hierarquia, remover as camadas que nada separam.
 - Derivar superfícies da função: o que é contínuo fica contínuo, o que é objeto manipulável ganha contorno, o que flutua sobre o conteúdo ganha elevação.
+
+**Textura opcional.** Explorar grão fino de filme, ruído procedural, fibras de papel, foto tratada de um material do ofício ou padrão autoral da marca. O ganho pode ser só estético. Modular escala, intensidade e área conforme a composição. A fibra pode dar relevo à capa e deixar o texto e os gráficos sobre fundo liso. Preferir recursos locais, leves e licenciados.
+
+## Ícones, pictogramas e pequenas ilustrações
+
+- **Sentido.** Preservar convenções reconhecíveis na cultura do público. Manter o mesmo símbolo para a mesma ação. Se uma seta puder sugerir enviar ou exportar, mostrar o verbo. Só texto pode bastar. Dar ao controle o nome acessível da ação.
+- **Desenho.** Escolher a biblioteca profissional pela marca e pelo repertório necessário. Explorar SVG autoral bem acabado quando der precisão ou personalidade. Evitar misturas casuais de famílias, traços improvisados, excesso de literalidade e caricaturas fora de tom.
+- **Indícios.** Foguete, lâmpada, estrela, raio, cérebro, troféu ou alvo por reflexo. Brilhos para toda ação de IA. Ícone em cada título, subtítulo, item, botão ou cartão. Círculos, quadrados arredondados coloridos, degradês e brilhos em série. Distinguir moldura gratuita de sinal de estado.
+- **Emojis.** Em interfaces profissionais, evitar enfeites e substituições automáticas de ícones. Respeitar conteúdo de usuários, reações sociais e o tom descontraído quando couber.
 
 ## Tipografia
 
@@ -73,7 +82,7 @@ Testar com o que o uso real traz: lista longa, nome extremo, valor negativo, fal
 
 ## Cortesia sem propaganda
 
-Escrever como uma pessoa da equipe ajudaria no atendimento. Usar o vocabulário do produto, com o mesmo nome para a mesma ação em todas as telas. Não presumir gênero, intenção, familiaridade ou sucesso. Evitar superlativos, ícones de brilho, falsa intimidade e exclamações automáticas.
+Escrever como uma pessoa da equipe ajudaria no atendimento. Usar o vocabulário do produto, com o mesmo nome para a mesma ação em todas as telas. Não presumir gênero, intenção, familiaridade ou sucesso. Evitar superlativos, falsa intimidade e exclamações automáticas.
 
 - **Retomada.** "Faltam duas etapas para concluir." Ação "Continuar preenchimento".
 - **Erro.** "A conexão caiu. Tentar novamente." Acrescentar "Rascunho salvo neste dispositivo" apenas após confirmação local.

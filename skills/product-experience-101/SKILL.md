@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Os scripts auxiliares são opcionais e pedem Python 3.10 ou superior. A inspeção renderizada automática usa um navegador Chromium já instalado, quando existir."
 metadata:
   author: luizfpb
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Product Experience 101
@@ -49,7 +49,7 @@ O alcance é **integral** quando o pedido fala em o app inteiro, todas as telas,
 | --- | --- | --- |
 | [Adaptação](references/adaptacao.md) | Muda leiaute, composição ou uso do espaço, ou a tela serve a mais de um tamanho | O ajuste é de texto, estado ou um componente que não muda de tamanho |
 | [Celular e tablet](references/toque.md) | O produto é usado com toque | O uso é só em computador |
-| [Direção visual](references/direcao.md) | Compor ou criticar cor, tipografia, superfícies, movimento e texto de interface | A mudança não toca a aparência |
+| [Direção visual](references/direcao.md) | Compor ou criticar cor, tipografia, superfícies, texturas, ícones, movimento e texto | A mudança não toca a aparência |
 | [Criação](references/criacao.md) | Há liberdade de direção ou o resultado parece intercambiável | Existe sistema visual aprovado a seguir |
 | [Autocrítica](references/critica.md) | Antes de dar por pronta uma tela nova ou recomposta | Ajuste localizado já conferido na tela |
 | [Verificação](references/verificacao.md) | Usar as ferramentas, conferir acessibilidade ou relatar o que foi testado | — |

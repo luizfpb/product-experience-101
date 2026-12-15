@@ -17,7 +17,9 @@ Não caçar defeito para parecer rigoroso, não mudar por mudar, não atribuir n
 - O olho pousa primeiro no que mais importa para a tarefa? Há um segundo e um terceiro nível claros, ou tudo grita igual?
 - Esta tela poderia ser de qualquer produto? O que nela é deste domínio?
 - O espaço trabalha, em cada tamanho? Há vazio sem função, área espremida, algo importante fora da primeira vista?
-- Alinhamentos, espaçamentos e raios seguem uma lógica ou variam por acidente? Ícones têm o mesmo peso e a mesma família? Números alinham?
+- Alinhamentos, espaçamentos e raios seguem uma lógica ou variam por acidente? Números alinham?
+- Ao ocultar a textura na própria tela, o que se perde? Se nada, dispensar. Nos aparelhos, resoluções e temas relevantes, procurar emendas, repetição cansativa e o pior contraste sob texto, dados e foco. Ajustar ou retirar se atrapalhar a leitura, o carregamento ou a fluidez ao rolar.
+- Dá para distinguir as ações de relance? Se os ícones forem intercambiáveis, testar só o texto. No menor tamanho, conferir legibilidade, proporção, escala, espessura, preenchimento, peso e alinhamento óptico junto à tipografia.
 - A cor diz alguma coisa em cada lugar em que aparece? Sem cor a hierarquia se sustenta?
 - A densidade serve a quem usa: quem opera todo dia vê o bastante, quem chega agora não se perde?
 - O texto diz o fato e a ação com as palavras do produto? Há frase que só enfeita?
@@ -37,7 +39,7 @@ Fazer a tarefa do começo ao fim e contar o que ela custa.
 - Errar custa pouco? A mensagem diz o que houve e como sair, sem apagar o que foi feito?
 - A consequência de uma ação está clara antes de confirmar e pode ser desfeita depois?
 - Quem usa todo dia tem atalho, e quem usa pela primeira vez entende sem ele?
-- Teclado, leitor de tela e zoom chegam a tudo?
+- Teclado, leitor de tela e zoom chegam a tudo? O nome acessível anuncia a ação uma só vez, mesmo em botão só com ícone? Ocultar da leitura apenas o desenho redundante ou decorativo.
 - A mesma tarefa se comporta de modo coerente no celular, no tablet e no computador?
 - Alguma coisa que funcionava deixou de funcionar?
 

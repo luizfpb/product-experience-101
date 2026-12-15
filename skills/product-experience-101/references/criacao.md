@@ -5,7 +5,7 @@ Usar quando a direção está em aberto ou o resultado poderia servir a qualquer
 ## Quanto explorar
 
 - **A direção é clara e boa.** Seguir direto e gastar o esforço na execução. Não fabricar alternativas para cumprir rito.
-- **Há incerteza criativa real.** Explorar onde ela está. Pode ser um esboço rápido de duas composições, uma tela difícil feita de dois jeitos ou meia página de raciocínio. Quando as opções diferem só na aparência, a pergunta ainda não foi feita: variar a **operação** (o objeto no centro, a sequência, a exceção), e não o tema.
+- **Há incerteza criativa real.** Explorar onde ela está. Pode ser um esboço rápido de duas composições, uma tela difícil feita de dois jeitos ou meia página de raciocínio. Se a dúvida é de fluxo, variar a **operação** (o objeto no centro, a sequência, a exceção). Julgar textura e ícone na própria composição, sem outro protótipo.
 - **O problema pede ruptura.** Propor composição radicalmente diferente da atual quando a estrutura existente é a causa do problema, e dizer o que se ganha e o que muda para quem já usa.
 - **A solução existente é excelente.** Reaproveitar. Originalidade não exige estranheza, e nem toda tela precisa inovar: configurações previsíveis são uma qualidade.
 
@@ -37,7 +37,7 @@ Evitar o visual genérico de IA produz, por reflexo, outro uniforme. Desconfiar 
 - o mesmo painel reorganizado, a mesma estrutura de navegação em produtos diferentes;
 - animação decorativa sem mudança de estado para explicar.
 
-O teste é o mesmo nos dois sentidos: se a escolha serviria igualmente a um produto de outro domínio, ela veio do hábito. Depois de algumas telas, comparar com o que já foi feito na mesma sessão e mudar o que se repete sem razão.
+O mesmo grão sobre qualquer superfície ou a mesma biblioteca de ícones em todo projeto podem virar hábito. Depois de algumas telas, comparar com o que já foi feito na mesma sessão. Se a escolha serviria igualmente a outro domínio, distinguir convenção útil de repetição sem motivo e rever esta última.
 
 ## Fixar a gramática
 

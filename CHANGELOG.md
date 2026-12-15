@@ -1,8 +1,14 @@
 # Histórico de versões
 
-## Não lançada (candidata a 0.2.0)
+## Não lançada (candidata a 0.2.1)
 
 Mudanças locais ainda sem tag nem publicação.
+
+- Texturas opcionais na direção de arte. A autocrítica compara a mesma tela com e sem a textura e verifica contraste, leitura de dados, repetição e desempenho. Continua o veto a grades, pontilhados genéricos e tramas tecnológicas decorativas.
+- Ícones, pictogramas, pequenas ilustrações e emojis passam por revisão de sentido, acabamento, adequação ao público e acessibilidade. A escolha pode ser um símbolo conhecido, um desenho autoral ou apenas texto.
+- `sinais.py` distingue técnicas de textura de indícios de grades decorativas e aponta símbolos recorrentes em rótulos distintos para revisão contextual.
+
+## 0.2.0
 
 ### Comportamento
 
