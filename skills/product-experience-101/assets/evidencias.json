@@ -1,0 +1,21 @@
+[
+  {
+    "id": "catalogo.retorno",
+    "dispositivo": "desktop",
+    "status": "pendente",
+    "motivo": "Ainda falta verificar o foco ao retornar à lista.",
+    "decisao": "redesenhada",
+    "destino": "",
+    "antes": "",
+    "depois": "",
+    "mudanca": "",
+    "teste": "",
+    "revisao": ""
+  },
+  {
+    "id": "catalogo.retorno",
+    "dispositivo": "celular",
+    "status": "pendente",
+    "motivo": "Ainda falta verificar os filtros e a posição de rolagem ao voltar."
+  }
+]

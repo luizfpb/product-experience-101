@@ -1,0 +1,12 @@
+[
+  {
+    "id": "catalogo.retorno",
+    "tela": "Resultados da busca",
+    "entrada": "Buscar, filtrar, abrir detalhe e voltar",
+    "perfil": "Pessoa com acesso de leitura",
+    "estado": "Lista filtrada com um item em foco",
+    "tarefa": "Retomar a busca na posição anterior e inspecionar o item seguinte",
+    "dispositivos": ["celular", "desktop"],
+    "nova": false
+  }
+]

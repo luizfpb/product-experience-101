@@ -1,0 +1,13 @@
+{
+  "sintetico": true,
+  "janela_horas": 24,
+  "regra": "Apenas a taxa de conclusão depende da versão da definição. Nulo representa dado indisponível.",
+  "observacoes": [
+    {"data":"2026-04-03","tarefas":120,"mediana_ms":164,"conclusao_pct":88.0,"definicao":"A"},
+    {"data":"2026-04-07","tarefas":0,"mediana_ms":null,"conclusao_pct":null,"definicao":"A"},
+    {"data":"2026-04-12","tarefas":132,"mediana_ms":null,"conclusao_pct":90.0,"definicao":"A"},
+    {"data":"2026-04-18","tarefas":144,"mediana_ms":149,"conclusao_pct":91.0,"definicao":"B"},
+    {"data":"2026-04-22","tarefas":139,"mediana_ms":152,"conclusao_pct":91.5,"definicao":"B"},
+    {"data":"2026-04-30","tarefas":156,"mediana_ms":140,"conclusao_pct":93.5,"definicao":"B"}
+  ]
+}
