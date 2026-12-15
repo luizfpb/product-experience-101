@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# O teste compara estes exemplos byte a byte com a saída de descobrir.py.
+skills/product-experience-101/assets/exemplo-integral/descobertas-*.json text eol=lf
