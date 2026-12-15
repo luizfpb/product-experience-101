@@ -63,7 +63,10 @@ class RenderedTests(unittest.TestCase):
     def test_declared_font_did_not_load(self):
         titulo = next(f for f in self.inicio["fontes"] if f["elemento"] == "h2")
         self.assertIn("Fonte Inexistente PE", titulo["pilha_declarada"])
-        self.assertEqual((titulo["usadas"], titulo["primeira_carregou"]), (["Georgia"], False))
+        # A família serifada de reserva depende das fontes instaladas no sistema.
+        self.assertTrue(titulo["usadas"])
+        self.assertNotIn("Fonte Inexistente PE", titulo["usadas"])
+        self.assertIs(titulo["primeira_carregou"], False)
 
     def test_focus_walk(self):
         foco = self.inicio["foco"]

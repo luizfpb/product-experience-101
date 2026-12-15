@@ -1,8 +1,10 @@
 # Histórico de versões
 
-## Não lançada (candidata a 0.2.1)
+## Não lançada
 
-Mudanças locais ainda sem tag nem publicação.
+Sem alterações pendentes.
+
+## 0.2.1
 
 - Texturas opcionais na direção de arte. A autocrítica compara a mesma tela com e sem a textura e verifica contraste, leitura de dados, repetição e desempenho. Continua o veto a grades, pontilhados genéricos e tramas tecnológicas decorativas.
 - Ícones, pictogramas, pequenas ilustrações e emojis passam por revisão de sentido, acabamento, adequação ao público e acessibilidade. A escolha pode ser um símbolo conhecido, um desenho autoral ou apenas texto.

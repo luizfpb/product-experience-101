@@ -10,7 +10,7 @@ Três tipos de apoio aparecem abaixo e não valem o mesmo:
 - **Diretriz.** Recomendação de norma ou sistema de design. Diz o que uma organização adota, não o que foi medido.
 - **Preferência editorial.** Escolha desta skill ou de um autor. Pode ser contrariada com boa razão.
 
-## Refinamentos da candidata 0.2.1
+## Refinamentos da versão 0.2.1
 
 - **Texturas.** A [técnica F83 do W3C](https://www.w3.org/WAI/WCAG22/Techniques/failures/F83) orienta verificar o contraste onde o fundo mais se aproxima da cor das letras. A [referência de padrões SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/pattern) e o [guia de texturas](https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/visually-texture-content) mostram usos distintos da repetição. Por isso, a técnica isolada pede inspeção. O veto a grades decorativas é editorial.
 - **Ícones.** As orientações sobre [imagens funcionais](https://www.w3.org/WAI/tutorials/images/functional/), [ambiguidade](https://design-system.service.gov.uk/styles/images/#icons), [escala junto ao texto](https://carbondesignsystem.com/elements/icons/usage/) e [contexto cultural](https://fluent2.microsoft.design/iconography) motivaram a revisão no tamanho de uso e a conferência do nome acessível da ação.

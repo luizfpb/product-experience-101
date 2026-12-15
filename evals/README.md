@@ -4,7 +4,7 @@
 
 Três camadas, com alcances diferentes. Só as duas primeiras rodam sem um agente.
 
-| Camada | O que prova | Como rodar | Situação nesta candidata |
+| Camada | O que prova | Como rodar | Situação nesta versão |
 | --- | --- | --- | --- |
 | Testes dos scripts | Os utilitários decidem certo em casos sintéticos, com exemplos positivos e controles legítimos | `python -m unittest discover -s tests -v` | Executada |
 | Testes de interação | A inspeção renderizada enxerga faixas computadas, fonte efetiva, foco e alvos em um navegador local | Mesma suíte. Os testes se declaram pulados quando nenhum navegador inicia | Executada onde havia navegador |
